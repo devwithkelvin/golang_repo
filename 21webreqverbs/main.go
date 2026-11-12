@@ -9,7 +9,8 @@ import (
 
 func main() {
 	fmt.Println("welcome to web verb video - LCO")
-	PerformGetRequest()
+	//PerformGetRequest()
+	performPostJsonRequest()
 }
 
 func PerformGetRequest() {
@@ -31,4 +32,25 @@ func PerformGetRequest() {
 	fmt.Println("bytecount is: ", byteCount)
 	fmt.Println(responseString.String())
 
+}
+
+func performPostJsonRequest() {
+	const myurl = "http://localhost:3000/post"
+
+	//json payload
+	requestBody := strings.NewReader(`
+	{
+	"courseName":"lets go with golang",
+	"price":0,
+	"platform":"learncodeonline.in"
+	}
+	`)
+	response, err := http.Post(myurl, "application/json", requestBody)
+
+	if err != nil {
+		panic(err)
+	}
+	defer response.Body.Close()
+	content, _ := ioutil.ReadAll(response.Body)
+	fmt.Println(string(content))
 }
