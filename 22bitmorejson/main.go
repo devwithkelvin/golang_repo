@@ -16,7 +16,8 @@ type course struct {
 //this video is aboout converting data to json( textbook called encoding of json)
 
 func main() {
-	EncodeJson()
+	//EncodeJson()
+	DecodeJson()
 }
 
 // converting data into JSON
@@ -32,4 +33,33 @@ func EncodeJson() {
 		panic(err)
 	}
 	fmt.Printf("%s\n", finalJson)
+}
+
+// how to consume json
+func DecodeJson() {
+	jsonDataFromWeb := []byte(`
+{
+                "coursename": "reactjs bootcamp",
+                "Price": 299,
+                "website": "learncodeonlin.in",
+                "tags": ["webdev","js"]
+        }
+`)
+
+	var lcoCourse course //variable of the type of the struct created
+
+	checkValid := json.Valid(jsonDataFromWeb) //checking its valid in boolean
+	if checkValid {
+		fmt.Println("JSON was valid")
+		json.Unmarshal(jsonDataFromWeb, &lcoCourse) //passing a refenence
+		fmt.Printf("%#v\n", lcoCourse)
+	} else {
+		fmt.Println("JSON WAS NOT VALID")
+	}
+
+	//some cases where you just want to add data to key value pairs
+	var myOnlineData map[string]interface{}
+	json.Unmarshal(jsonDataFromWeb, &myOnlineData)
+	fmt.Printf("%#v\n", myOnlineData)
+
 }
