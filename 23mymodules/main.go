@@ -1,0 +1,32 @@
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+
+	"github.com/gorilla/mux"
+)
+
+func main() {
+	fmt.Println("hello mod in golang")
+	greeter()
+
+	r := mux.NewRouter()
+	r.HandleFunc("/", serveHome)
+
+	log.Fatal(http.ListenAndServe(":4000", r))
+}
+
+func greeter() {
+	fmt.Println("hey there mod users")
+}
+
+func serveHome(w http.ResponseWriter, r *http.Request) {
+	//when anything is sent from the web in golang it comes in byte format
+	w.Write([]byte("<h1>welcome to golang series on YT</h1>"))
+}
+
+//TO RUN THIS
+//1. go build .
+//2. go run main.go
